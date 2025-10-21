@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Django
+*.log
+*.pot
+*.pyc
+*.pyo
+*.db
+*.sqlite3
+*.sqlite3-journal
+media/
+staticfiles/
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# VSCode / PyCharm
+.vscode/
+.idea/
+
+# Environments
+.env
+.env.*
+
+# Virtualenv
+venv/
+ENV/
+env/
+.venv/
+
+# Migrations (если не нужно отслеживать начальные миграции)
+**/migrations/*.pyc
+**/migrations/*.pyo
+**/migrations/__pycache__/
+# Но если хочешь исключить все миграции:
+# **/migrations/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# pytest
+.cache/
+
+# coverage reports
+htmlcov/
+.coverage
+.tox/
+
+# mypy
+.mypy_cache/
+
+# pyright / pylance
+.pyright/
+
+# celery beat schedule file
+celerybeat-schedule
