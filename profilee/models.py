@@ -1,10 +1,12 @@
 from django.db import models
-from django.contrib.auth import get_user_model
+from users.models import User
 
-User = get_user_model()
 
-class Profile(models.Model):
+
+class Profilee(models.Model):
+    first_name = models.CharField(max_length=100, null=True, blank=True)
+    last_name = models.CharField(max_length=100, null=True, blank=True)
+    birthdate = models.DateField(null=True, blank=True)
     user = models.OneToOneField(User, on_delete=models.CASCADE)
-    bio = models.TextField(blank=True)
 
-
+    
