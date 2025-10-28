@@ -13,11 +13,11 @@ class UserSerializer(PasswordValidationMixin, serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = '__all__'
+        fields = ['identifier', 'password', 'password_confirm']
 
 
     def validate(self, data):
-        self.validate_password(data['password'], data['password_confirm'])
+        self.validate_passwords(data.get('password'), data.get('password_confirm'))
         return data
     
 
@@ -63,7 +63,7 @@ class ChangePasswordSerializer(PasswordValidationMixin, serializers.Serializer):
         if not user.check_password(attrs.get('old_password')):
             raise serializers.ValidationError('Неверный текущий пароль')
         
-        self.validate_password(attrs['new_password'], attrs['new_password_confirm'])
+        self.validate_passwords(attrs['new_password'], attrs['new_password_confirm'])
 
         if attrs.get('old_password') == attrs.get('new_password'):
             raise serializers.ValidationError('Уже использовался')
@@ -121,7 +121,7 @@ class RecoveryPasswordSerializer(PasswordValidationMixin, serializers.Serializer
         new_password = attrs.get('new_password')
         new_password_confirm = attrs.get('new_password_confirm')
 
-        self.validate_password(new_password, new_password_confirm)
+        self.validate_passwords(new_password, new_password_confirm)
 
         try:
             user = User.objects.get(activation_code=activation_code)
