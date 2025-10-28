@@ -4,13 +4,14 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 from rest_framework_simplejwt.tokens import RefreshToken
+from profilee.models import Profilee
 
 class CreateAccountView(APIView):
     def post(self, request):
         serializer = UserSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         user = serializer.save()
-        
+
         message = {
             'email': 'Код отправлен на почту',
             'phone': 'Отправлен SMS-код',
@@ -25,6 +26,7 @@ class ActivationView(APIView):
         user = User.objects.filter(identifier=identifier, activation_code=activation_code).first()
         if not user:
             return Response('Пользователь не найден', status=400)
+        Profilee.objects.create(user_id=user.id)
         user.is_active = True
         user.activation_code = ''
         user.save()

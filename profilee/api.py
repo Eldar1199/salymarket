@@ -5,8 +5,7 @@ from django.shortcuts import get_object_or_404
 
 api = NinjaAPI()
 
-
-@api.put('/profile/{profile_id}')
+@api.api_operation(['POST', 'PATCH'], '/profile/{profile_id}')
 def update_profile(request, profile_id: int, inst: ProfileSchemaIn):
     profile = get_object_or_404(Profilee, id=profile_id)
     for attr, value in inst.dict(exclude_unset=True).items():
