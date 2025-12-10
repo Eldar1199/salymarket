@@ -1,6 +1,5 @@
 from django.db import models
 from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin
-from .validators import clean_identifier
 from .manager import UserManager
 from django.utils.crypto import get_random_string
 
@@ -10,7 +9,6 @@ class User(AbstractBaseUser, PermissionsMixin):
                                 unique=True,
                                 null=False,
                                 blank=False,
-                                validators=[clean_identifier]
                                 )
     is_active = models.BooleanField(default=False)
     is_staff = models.BooleanField(default=False)
