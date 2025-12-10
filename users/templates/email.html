@@ -14,9 +14,9 @@
                 <p class="text-center">
                     {{ email }}
                 </p>
-                {{ activation_code }}
+                <!-- {{ activation_code }} -->
                 <form method="post">
-                    <a class="text-center verify-button" href="{{domain}}{% url 'activation' identifier activation_code %}">
+                    <a class="text-center verify-button" href="{{ domain }}{% url 'users:activation' identifier activation_code %}">
                         <button type="button" class="btn">Verify account</button>
                     </a>
                 </form>
