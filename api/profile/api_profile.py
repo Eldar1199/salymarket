@@ -1,15 +1,14 @@
-from django.shortcuts import get_object_or_404
-from profilee.models import Profilee
-from profilee.models import Profilee
+from ninja import Router
+from api.profile.schemas.schema_profile import ProfileSchema, ProfileSchemaOut
+from profilee.services import update_profile_api, get_profile_api
 
-def update_profile_api(profile_id, inst):
-    profile = get_object_or_404(Profilee, id=profile_id)
-    for attr, value in inst.dict(exclude_unset=True).items():
-        setattr(profile, attr, value)
-    profile.save()
-    return {'success': True}
+router = Router()
+
+@router.api_operation(['PUT', 'PATCH'], '/profile/{profile_id}')
+def update_profile(request, profile_id: int, inst: ProfileSchema):
+    return update_profile_api(profile_id=profile_id, inst=inst)
 
 
-def get_profile_api(profile_id):
-    profile = get_object_or_404(Profilee, id=profile_id)
-    return profile
+@router.get('/profile/{profile_id}', response=ProfileSchemaOut)
+def get_profile(request, profile_id: int):
+    return get_profile_api(profile_id=profile_id)

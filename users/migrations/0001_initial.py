@@ -2,7 +2,7 @@
 
 import users.manager
 # import users.validators
-from api.users.validators.validates_password import check_password_and_password_confifrm
+from users.validators.validates_password import check_password_and_password_confifrm
 from django.db import migrations, models
 
 

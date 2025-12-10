@@ -1,8 +1,8 @@
 from ninja import Schema
 from typing import Optional
 from pydantic.functional_validators import model_validator
-from api.users.validators.validates_password import check_password_and_password_confifrm, validate_for_others_params
-from api.users.validators.validates_identifier import clean_identifier
+from users.validators.validates_password import check_password_and_password_confifrm, validate_for_others_params
+from users.validators.validates_identifier import clean_identifier
 from pydantic import field_validator
 
 

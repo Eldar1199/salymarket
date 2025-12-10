@@ -1,8 +1,8 @@
 from ninja import NinjaAPI
-from post.routers import router as post_router
-from category.routers import router as category_router
-from profilee.routers import router as profile_router
-from users.routers import router as user_router
+from api.post.api_post import router as post_router
+from api.category.api_category import router as category_router
+from api.profile.api_profile import router as profile_router
+from api.users.api_user import router as user_router
 
 api = NinjaAPI(urls_namespace='users')
 
